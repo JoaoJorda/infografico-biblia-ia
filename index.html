@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Infográfico — Estude a Bíblia com IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Libre+Franklin:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+*{box-sizing:border-box;}
+body{margin:0;background:#2A2723;font-family:'Libre Franklin',sans-serif;padding:40px 0 110px;}
+.toolbar{max-width:1280px;margin:0 auto 26px;padding:0 24px;color:#C9BFA8;font-size:14px;line-height:1.6;}
+.toolbar b{color:#F3E9D2;}
+.wrap{display:flex;flex-direction:column;align-items:center;gap:16px;}
+
+.poster{
+  position:relative;width:1280px;padding:26px 26px 22px;color:#1C2B33;
+  background-color:#EFE3C8;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22140%22%20height%3D%22140%22%20viewBox%3D%220%200%20140%20140%22%3E%0A%3Crect%20width%3D%22140%22%20height%3D%22140%22%20fill%3D%22%23EFE3C8%22%2F%3E%0A%3Cg%20fill%3D%22%231C2B33%22%20fill-opacity%3D%22.05%22%3E%0A%3Ccircle%20cx%3D%2212%22%20cy%3D%2224%22%20r%3D%221.1%22%2F%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%229%22%20r%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%2293%22%20cy%3D%2231%22%20r%3D%221.2%22%2F%3E%0A%3Ccircle%20cx%3D%22130%22%20cy%3D%2218%22%20r%3D%220.9%22%2F%3E%3Ccircle%20cx%3D%2227%22%20cy%3D%2266%22%20r%3D%221%22%2F%3E%3Ccircle%20cx%3D%2271%22%20cy%3D%2258%22%20r%3D%220.7%22%2F%3E%0A%3Ccircle%20cx%3D%22115%22%20cy%3D%2274%22%20r%3D%221.1%22%2F%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%22104%22%20r%3D%220.9%22%2F%3E%3Ccircle%20cx%3D%2282%22%20cy%3D%22119%22%20r%3D%221.2%22%2F%3E%0A%3Ccircle%20cx%3D%22124%22%20cy%3D%22112%22%20r%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%227%22%20cy%3D%2292%22%20r%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2288%22%20r%3D%221%22%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20stroke%3D%22%231C2B33%22%20stroke-opacity%3D%22.035%22%20stroke-width%3D%221%22%3E%0A%3Cpath%20d%3D%22M0%2047%20H140%20M0%20101%20H140%20M33%200%20V140%20M97%200%20V140%22%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E");background-repeat:repeat;
+  border:6px solid #1C2B33;
+}
+.poster:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 0 90px rgba(60,44,20,.22);
+}
+
+/* header */
+.hero{
+  position:relative;overflow:hidden;border:3px solid #1C2B33;border-radius:10px;
+  background:linear-gradient(160deg,#3E8AA3 0%,#2A7F93 45%,#1D6076 100%);
+  padding:30px 34px 26px;margin-bottom:18px;
+}
+.hero .sky{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%0A%3Cg%20fill%3D%22%23FBF4E3%22%20fill-opacity%3D%22.55%22%3E%0A%3Ccircle%20cx%3D%2220%22%20cy%3D%2234%22%20r%3D%221.6%22%2F%3E%3Ccircle%20cx%3D%2288%22%20cy%3D%2214%22%20r%3D%221.1%22%2F%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%2252%22%20r%3D%221.7%22%2F%3E%0A%3Ccircle%20cx%3D%22212%22%20cy%3D%2226%22%20r%3D%221.2%22%2F%3E%3Ccircle%20cx%3D%22268%22%20cy%3D%2266%22%20r%3D%221.5%22%2F%3E%3Ccircle%20cx%3D%2246%22%20cy%3D%2296%22%20r%3D%221.2%22%2F%3E%0A%3Ccircle%20cx%3D%22120%22%20cy%3D%22122%22%20r%3D%221.5%22%2F%3E%3Ccircle%20cx%3D%22188%22%20cy%3D%22104%22%20r%3D%221%22%2F%3E%3Ccircle%20cx%3D%22252%22%20cy%3D%22144%22%20r%3D%221.6%22%2F%3E%0A%3Ccircle%20cx%3D%2216%22%20cy%3D%22168%22%20r%3D%221.3%22%2F%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%22196%22%20r%3D%221.6%22%2F%3E%3Ccircle%20cx%3D%22164%22%20cy%3D%22176%22%20r%3D%221.1%22%2F%3E%0A%3Ccircle%20cx%3D%22232%22%20cy%3D%22216%22%20r%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22248%22%20r%3D%221.2%22%2F%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%22268%22%20r%3D%221.5%22%2F%3E%0A%3Ccircle%20cx%3D%22206%22%20cy%3D%22284%22%20r%3D%221.1%22%2F%3E%3Ccircle%20cx%3D%22284%22%20cy%3D%22236%22%20r%3D%221.3%22%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20fill%3D%22%23FBF4E3%22%20fill-opacity%3D%22.8%22%3E%0A%3Cpath%20d%3D%22M70%2060%20l2.4%206.6%206.6%202.4%20-6.6%202.4%20-2.4%206.6%20-2.4%20-6.6%20-6.6%20-2.4%206.6%20-2.4z%22%2F%3E%0A%3Cpath%20d%3D%22M238%20178%20l2%205.6%205.6%202%20-5.6%202%20-2%205.6%20-2%20-5.6%20-5.6%20-2%205.6%20-2z%22%2F%3E%0A%3Cpath%20d%3D%22M156%20232%20l1.8%205%205%201.8%20-5%201.8%20-1.8%205%20-1.8%20-5%20-5%20-1.8%205%20-1.8z%22%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E");opacity:.75;}
+.hero .arc{position:absolute;right:-150px;top:-190px;width:620px;height:620px;border:3px solid rgba(251,244,227,.35);border-radius:50%;}
+.hero .arc2{position:absolute;right:-118px;top:-160px;width:560px;height:560px;border:2px solid rgba(251,244,227,.2);border-radius:50%;}
+.hero-in{position:relative;display:flex;align-items:center;gap:26px;}
+.emblem{flex-shrink:0;width:172px;height:172px;border:3px solid #FBF4E3;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;background:rgba(15,50,64,.4);}
+h1{
+  font-family:'Anton',sans-serif;font-weight:400;font-size:78px;line-height:.92;margin:0;
+  color:#FBF4E3;letter-spacing:.01em;text-transform:uppercase;
+  text-shadow:5px 5px 0 #1C2B33, -2px -2px 0 #1C2B33, 2px -2px 0 #1C2B33, -2px 2px 0 #1C2B33,
+              0 3px 0 #1C2B33, 3px 0 0 #1C2B33;
+}
+h1 .sm{display:block;font-size:52px;color:#D9A441;
+  text-shadow:4px 4px 0 #1C2B33, -2px -2px 0 #1C2B33, 2px -2px 0 #1C2B33, -2px 2px 0 #1C2B33;}
+.hero p{margin:16px 0 0;font-size:23px;font-style:italic;font-weight:600;color:#F6ECD8;
+  text-shadow:2px 2px 0 rgba(20,40,48,.55);max-width:720px;}
+.hero .tools{margin-top:14px;display:flex;gap:10px;}
+.hero .tools span{background:#FBF4E3;color:#1A5D70;font-weight:800;font-size:14px;
+  letter-spacing:.08em;padding:7px 14px;border-radius:4px;border:2px solid #1C2B33;}
+
+/* grid */
+.row{display:flex;gap:16px;align-items:stretch;margin-bottom:16px;}
+.box{
+  flex:1;background:#FBF4E3;border:3px solid #2A7F93;border-radius:10px;
+  padding:18px 20px 20px;box-shadow:5px 5px 0 rgba(28,43,51,.13);display:flex;flex-direction:column;
+}
+.bhead{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.badge{
+  width:40px;height:40px;border-radius:50%;background:#2A7F93;color:#FBF4E3;flex-shrink:0;
+  font-family:'Anton',sans-serif;font-size:24px;display:flex;align-items:center;justify-content:center;
+  border:2px solid #1C2B33;box-shadow:2px 2px 0 rgba(28,43,51,.3);padding-top:2px;
+}
+.bhead h2{font-family:'Anton',sans-serif;font-weight:400;font-size:26px;line-height:1.04;margin:0;
+  text-transform:uppercase;letter-spacing:.005em;color:#1C2B33;}
+
+ul.bul{list-style:none;margin:0;padding:0;}
+ul.bul li{position:relative;padding-left:22px;margin-bottom:11px;font-size:17px;line-height:1.38;color:#3A4A54;}
+ul.bul li:last-child{margin-bottom:0;}
+ul.bul li b{color:#1C2B33;font-weight:700;}
+ul.bul li:before{content:"";position:absolute;left:0;top:7px;width:9px;height:9px;border-radius:50%;
+  background:#2A7F93;}
+
+.irows{display:flex;flex-direction:column;}
+.irow{display:flex;gap:13px;align-items:flex-start;padding:11px 0;border-bottom:1.5px dashed rgba(42,127,147,.4);}
+.irow:last-child{border-bottom:none;padding-bottom:2px;}
+.ibox{flex-shrink:0;width:38px;height:38px;border:2px solid #2A7F93;border-radius:7px;
+  display:flex;align-items:center;justify-content:center;background:rgba(42,127,147,.08);}
+.irow p{margin:6px 0 0;font-size:16.5px;line-height:1.36;color:#3A4A54;}
+.irow p b{color:#1C2B33;font-weight:700;}
+
+.swap{display:flex;flex-direction:column;align-items:center;gap:4px;margin-bottom:16px;}
+.swap-cell{width:100%;}
+.tag{display:inline-block;background:#1C2B33;color:#FBF4E3;font-size:12px;font-weight:800;
+  letter-spacing:.12em;padding:4px 12px;border-radius:3px;}
+.tag.on{background:#2A7F93;}
+.swap-in{display:flex;align-items:center;gap:10px;border:2px solid #1C2B33;border-radius:7px;
+  padding:9px 14px;margin-top:6px;background:#fff8ea;}
+.swap-in b{font-size:18px;}
+.swap-arrow{font-size:22px;color:#2A7F93;line-height:1;}
+
+.duo{display:flex;gap:10px;margin-bottom:14px;}
+.duo-cell{flex:1;border:2px solid #1C2B33;border-radius:7px;overflow:hidden;background:#fff8ea;}
+.duo-t{display:block;background:#2A7F93;color:#FBF4E3;font-family:'Anton',sans-serif;
+  font-size:15px;letter-spacing:.06em;padding:7px 10px;text-align:center;}
+.duo-cell p{margin:0;padding:10px 12px;font-size:15.5px;line-height:1.35;text-align:center;color:#3A4A54;}
+
+.steps{display:flex;flex-direction:column;gap:10px;}
+.step{display:flex;gap:12px;align-items:flex-start;}
+.sn{flex-shrink:0;width:28px;height:28px;border-radius:50%;border:2px solid #2A7F93;color:#1A5D70;
+  font-family:'Anton',sans-serif;font-size:16px;display:flex;align-items:center;justify-content:center;
+  background:rgba(42,127,147,.1);padding-top:1px;}
+.step p{margin:3px 0 0;font-size:16.5px;line-height:1.34;color:#3A4A54;}
+.step p b{color:#1C2B33;font-weight:700;}
+
+.mini{display:flex;gap:10px;align-items:center;margin-top:14px;padding-top:12px;
+  border-top:1.5px dashed rgba(42,127,147,.4);}
+.mini p{margin:0;font-size:15px;font-style:italic;color:#3A4A54;}
+
+.foot-note{margin-top:14px;padding:10px 14px;background:rgba(217,164,65,.18);
+  border-left:4px solid #D9A441;font-size:15.5px;font-style:italic;color:#1C2B33;}
+
+.ribbon{margin-top:14px;background:#2A7F93;color:#FBF4E3;font-family:'Anton',sans-serif;
+  font-size:16px;letter-spacing:.05em;text-align:center;padding:9px;border-radius:5px;
+  border:2px solid #1C2B33;}
+
+.versus{display:flex;flex-direction:column;gap:10px;align-items:stretch;position:relative;}
+.vs-cell{text-align:left;padding:14px 16px;border:2px solid #1C2B33;border-radius:8px;background:#fff8ea;}
+.vs-top{display:flex;align-items:center;gap:12px;margin-bottom:8px;}
+.vs-cell h3{font-family:'Anton',sans-serif;font-weight:400;font-size:21px;margin:0;
+  text-transform:uppercase;color:#1C2B33;letter-spacing:.02em;}
+.vs-cell p{font-size:16px;line-height:1.36;color:#3A4A54;margin:0;}
+.vs-cell p b{color:#1C2B33;font-weight:700;}
+.quote{margin-top:10px;font-size:14.5px;font-style:italic;color:#1A5D70;
+  border-top:1.5px dashed rgba(42,127,147,.45);padding-top:9px;}
+.vs-mark{display:flex;align-items:center;justify-content:center;margin:-4px 0;}
+.vs-mark span{font-family:'Anton',sans-serif;font-size:26px;color:#FBF4E3;background:#BE3A2B;
+  width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  border:2px solid #1C2B33;box-shadow:2px 2px 0 rgba(28,43,51,.3);}
+
+/* flow band */
+.band{position:relative;overflow:hidden;border:3px solid #1C2B33;border-radius:10px;
+  background:linear-gradient(180deg,#1E3340 0%,#16232B 70%);padding:22px 24px 26px;margin-bottom:16px;}
+.band .sky{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%0A%3Cg%20fill%3D%22%23FBF4E3%22%20fill-opacity%3D%22.55%22%3E%0A%3Ccircle%20cx%3D%2220%22%20cy%3D%2234%22%20r%3D%221.6%22%2F%3E%3Ccircle%20cx%3D%2288%22%20cy%3D%2214%22%20r%3D%221.1%22%2F%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%2252%22%20r%3D%221.7%22%2F%3E%0A%3Ccircle%20cx%3D%22212%22%20cy%3D%2226%22%20r%3D%221.2%22%2F%3E%3Ccircle%20cx%3D%22268%22%20cy%3D%2266%22%20r%3D%221.5%22%2F%3E%3Ccircle%20cx%3D%2246%22%20cy%3D%2296%22%20r%3D%221.2%22%2F%3E%0A%3Ccircle%20cx%3D%22120%22%20cy%3D%22122%22%20r%3D%221.5%22%2F%3E%3Ccircle%20cx%3D%22188%22%20cy%3D%22104%22%20r%3D%221%22%2F%3E%3Ccircle%20cx%3D%22252%22%20cy%3D%22144%22%20r%3D%221.6%22%2F%3E%0A%3Ccircle%20cx%3D%2216%22%20cy%3D%22168%22%20r%3D%221.3%22%2F%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%22196%22%20r%3D%221.6%22%2F%3E%3Ccircle%20cx%3D%22164%22%20cy%3D%22176%22%20r%3D%221.1%22%2F%3E%0A%3Ccircle%20cx%3D%22232%22%20cy%3D%22216%22%20r%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22248%22%20r%3D%221.2%22%2F%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%22268%22%20r%3D%221.5%22%2F%3E%0A%3Ccircle%20cx%3D%22206%22%20cy%3D%22284%22%20r%3D%221.1%22%2F%3E%3Ccircle%20cx%3D%22284%22%20cy%3D%22236%22%20r%3D%221.3%22%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20fill%3D%22%23FBF4E3%22%20fill-opacity%3D%22.8%22%3E%0A%3Cpath%20d%3D%22M70%2060%20l2.4%206.6%206.6%202.4%20-6.6%202.4%20-2.4%206.6%20-2.4%20-6.6%20-6.6%20-2.4%206.6%20-2.4z%22%2F%3E%0A%3Cpath%20d%3D%22M238%20178%20l2%205.6%205.6%202%20-5.6%202%20-2%205.6%20-2%20-5.6%20-5.6%20-2%205.6%20-2z%22%2F%3E%0A%3Cpath%20d%3D%22M156%20232%20l1.8%205%205%201.8%20-5%201.8%20-1.8%205%20-1.8%20-5%20-5%20-1.8%205%20-1.8z%22%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E");opacity:.8;}
+.band-head{position:relative;display:flex;align-items:center;gap:14px;margin-bottom:20px;}
+.band-head .badge{background:#D9A441;color:#1C2B33;}
+.band-head h2{font-family:'Anton',sans-serif;font-weight:400;font-size:34px;margin:0;color:#FBF4E3;
+  text-transform:uppercase;text-shadow:3px 3px 0 rgba(0,0,0,.45);}
+.band-head em{font-style:italic;font-family:'Libre Franklin',sans-serif;font-size:17px;font-weight:600;
+  color:#BFD8DF;margin-left:6px;}
+.flow{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:4px;}
+.fstop{width:196px;display:flex;flex-direction:column;align-items:center;}
+.dome{position:relative;width:96px;height:96px;border-radius:50%;border:2.5px solid rgba(251,244,227,.75);
+  background:radial-gradient(circle at 35% 28%, rgba(251,244,227,.22), rgba(251,244,227,.05) 60%);
+  display:flex;align-items:center;justify-content:center;margin-bottom:12px;}
+.fnum{position:absolute;top:-12px;left:50%;margin-left:-15px;width:30px;height:30px;border-radius:50%;
+  background:#D9A441;color:#1C2B33;border:2px solid #1C2B33;font-family:'Anton',sans-serif;font-size:17px;
+  display:flex;align-items:center;justify-content:center;padding-top:1px;}
+.fcard{min-height:104px;background:#FBF4E3;border:2px solid #1C2B33;border-radius:7px;padding:11px 12px;text-align:center;
+  box-shadow:3px 3px 0 rgba(0,0,0,.35);}
+.fcard b{display:block;font-family:'Anton',sans-serif;font-weight:400;font-size:17px;
+  text-transform:uppercase;margin-bottom:5px;color:#1C2B33;}
+.fcard span{display:block;font-size:14.5px;line-height:1.34;color:#3A4A54;}
+.farrow{color:#D9A441;font-size:24px;margin-top:34px;}
+
+/* alerts */
+.alert{display:flex;align-items:stretch;gap:0;border:3px solid #BE3A2B;border-radius:10px;
+  background:#FBF4E3;padding:14px 18px;margin-bottom:16px;}
+.alert-label{display:flex;align-items:center;gap:12px;padding-right:20px;flex-shrink:0;width:270px;}
+.alert-label h2{font-family:'Anton',sans-serif;font-weight:400;font-size:24px;line-height:1.02;margin:0;
+  color:#BE3A2B;text-transform:uppercase;}
+.alert-label span{display:block;font-family:'Libre Franklin',sans-serif;font-size:12.5px;
+  font-weight:600;letter-spacing:.04em;color:#3A4A54;text-transform:none;margin-top:4px;}
+.acells{display:flex;flex:1;}
+.acell{flex:1;display:flex;gap:10px;align-items:flex-start;padding:0 14px;
+  border-left:2px dashed rgba(190,58,43,.45);}
+.acell b{display:block;font-size:15px;color:#1C2B33;font-weight:800;line-height:1.2;margin-bottom:3px;}
+.acell span{display:block;font-size:13.5px;line-height:1.3;color:#3A4A54;}
+
+/* cta + footer */
+.cta{background:#2A7F93;border:3px solid #1C2B33;border-radius:999px;padding:16px 30px;
+  display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:16px;
+  box-shadow:5px 5px 0 rgba(28,43,51,.2);}
+.cta h2{font-family:'Anton',sans-serif;font-weight:400;font-size:32px;margin:0;color:#FBF4E3;
+  text-transform:uppercase;text-align:center;text-shadow:3px 3px 0 rgba(20,40,48,.45);}
+.cta .st{color:#D9A441;font-size:24px;}
+
+.footer{display:flex;align-items:center;justify-content:space-between;gap:20px;}
+.who{display:flex;align-items:center;gap:14px;}
+.avatar{width:54px;height:54px;border-radius:50%;background:#D9A441;border:3px solid #1C2B33;
+  font-family:'Anton',sans-serif;font-size:22px;color:#1C2B33;display:flex;align-items:center;
+  justify-content:center;padding-top:2px;}
+.who b{font-family:'Anton',sans-serif;font-weight:400;font-size:26px;text-transform:uppercase;}
+.footer .line{flex:1;height:3px;background:#1C2B33;opacity:.35;}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Anton',sans-serif;font-size:26px;
+  text-transform:uppercase;color:#1C2B33;}
+.brand .ast{color:#2A7F93;font-size:26px;}
+
+.dl-btn{font-family:'Libre Franklin',sans-serif;font-size:14px;background:#1C2B33;color:#F3E9D2;
+  border:2px solid #C9BFA8;padding:11px 20px;border-radius:8px;cursor:pointer;}
+.dl-btn:hover{border-color:#F3E9D2;}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <b>Infográfico — Estude a Bíblia com IA</b> · peça única, 1280px de largura, no estilo da referência.<br>
+  Clique em “Baixar PNG” pra salvar a imagem inteira.
+</div>
+
+<div class="wrap">
+<div class="poster" id="poster">
+
+  <div class="hero">
+    <div class="sky"></div><div class="arc"></div><div class="arc2"></div>
+    <div class="hero-in">
+      <div class="emblem"><svg class="i" viewBox="0 0 24 24" width="104" height="104" fill="none" stroke="#FBF4E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="color:#FBF4E3"><path d="M2.5 5.5C5.5 4 8.8 4.2 12 6c3.2-1.8 6.5-2 9.5-.5v13c-3-1.5-6.3-1.3-9.5.5-3.2-1.8-6.5-2-9.5-.5Z"/><path d="M12 6v13"/></svg></div>
+      <div>
+        <h1>Estude a Bíblia<span class="sm">com inteligência artificial</span></h1>
+        <p>Sair da leitura superficial e chegar no contexto histórico, na arqueologia e no idioma original</p>
+        <div class="tools"><span>NOTEBOOKLM</span><span>CHATGPT</span><span>6 PASSOS</span><span>100% GRATUITO</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="box"><div class="bhead"><span class="badge">1</span><h2>O método em 60 segundos</h2></div>
+<div class="swap">
+  <div class="swap-cell"><span class="tag">ANTES</span><div class="swap-in"><svg class="i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1C2B33" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:#1C2B33"><path d="M1.5 12S5 5.5 12 5.5 22.5 12 22.5 12 19 18.5 12 18.5 1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg><b>Leitura corrida</b></div></div>
+  <div class="swap-arrow">↓</div>
+  <div class="swap-cell"><span class="tag on">AGORA</span><div class="swap-in"><svg class="i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1A5D70" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:#1A5D70"><circle cx="10.5" cy="10.5" r="6.8"/><path d="M15.5 15.5 21.5 21.5"/><path d="M10.5 7v7M7 10.5h7"/></svg><b>Leitura com contexto</b></div></div>
+</div><ul class="bul"><li>A IA <b>não substitui</b> sua fé, sua igreja, seu pastor nem o devocional</li><li>O alvo é <b>fortalecer a fé</b>: contexto histórico, evidência arqueológica e tradução original</li><li>Duas ferramentas: <b>NotebookLM</b> monta a base, <b>ChatGPT</b> vai na raiz das palavras</li><li>Tudo funciona no plano gratuito</li></ul></div>
+    <div class="box"><div class="bhead"><span class="badge">2</span><h2>Monte sua base no NotebookLM</h2></div><div class="irows"><div class="irow"><span class="ibox"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1A5D70" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:#1A5D70"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 8.5h19"/><circle cx="5.8" cy="6.2" r=".9" fill="currentColor" stroke="none"/><circle cx="8.4" cy="6.2" r=".9" fill="currentColor" stroke="none"/><path d="M6 12.5h8M6 16h5"/></svg></span><p>Entre em <b>notebooklm.com</b> com sua conta Google</p></div><div class="irow"><span class="ibox"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1A5D70" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:#1A5D70"><path d="M2.5 6.5a1.5 1.5 0 0 1 1.5-1.5h5l2 2.5h8a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H4a1.5 1.5 0 0 1-1.5-1.5Z"/><path d="M8 13h8"/></svg></span><p>Crie um <b>notebook novo</b> só pro tema que vai estudar</p></div><div class="irow"><span class="ibox"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1A5D70" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:#1A5D70"><path d="M12 2.5 20 5.5v6c0 5-3.4 8.5-8 10.2C7.4 20 4 16.5 4 11.5v-6Z"/><path d="M8.6 12.2 11 14.6l4.6-4.8"/></svg></span><p>Ele responde <b>apenas com base nas fontes</b> que você subir</p></div><div class="irow"><span class="ibox"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1A5D70" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:#1A5D70"><rect x="3" y="9" width="18" height="11.5" rx="1.5"/><path d="M2 9h20M12 9v11.5"/><path d="M12 9C10.5 6 9.2 4 7.6 4A2.1 2.1 0 0 0 7.6 8.2M12 9c1.5-3 2.8-5 4.4-5a2.1 2.1 0 0 1 0 4.2"/></svg></span><p>Sem fonte, sem resposta: ele não inventa informação por fora</p></div></div><div class="foot-note">Um notebook por livro ou por tema deixa o estudo organizado pra você voltar depois.</div></div>
+    <div class="box"><div class="bhead"><span class="badge">3</span><h2>Pesquisa que vai fundo</h2></div>
+<div class="duo">
+  <div class="duo-cell"><span class="duo-t">RÁPIDA</span><p>Resposta direta, ali no chat</p></div>
+  <div class="duo-cell"><span class="duo-t">APROFUNDADA</span><p>3 a 5 minutos varrendo a web</p></div>
+</div><div class="steps"><div class="step"><span class="sn">1</span><p><b>Você pergunta:</b> o tema do estudo, tipo “história do rei Salomão”</p></div><div class="step"><span class="sn">2</span><p><b>Ela busca:</b> varre a internet e separa o que tem densidade acadêmica</p></div><div class="step"><span class="sn">3</span><p><b>Você escolhe:</b> revisa o relatório e importa só o que interessa</p></div></div>
+<div class="mini"><svg class="i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#1A5D70" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:#1A5D70"><circle cx="12" cy="12" r="8.8"/><path d="M12 6.6V12l3.6 2.4"/></svg><p>A aprofundada demora, mas volta com fonte de outro nível</p></div></div>
+  </div>
+
+  <div class="row">
+    <div class="box"><div class="bhead"><span class="badge">4</span><h2>Fontes que sustentam o estudo</h2></div><div class="irows"><div class="irow"><span class="ibox"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1A5D70" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:#1A5D70"><path d="M6 2.5h8l4.5 4.5V21a.5.5 0 0 1-.5.5H6a.5.5 0 0 1-.5-.5V3a.5.5 0 0 1 .5-.5Z"/><path d="M14 2.5V7h4.5"/><path d="M8.5 16.5h7M8.5 13h7"/></svg></span><p><b>PDF da Bíblia</b> e trechos copiados de bíblias online</p></div><div class="irow"><span class="ibox"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1A5D70" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:#1A5D70"><rect x="3" y="4.5" width="15" height="16" rx="1.5"/><path d="M18 8h3v11a1.5 1.5 0 0 1-3 0Z"/><path d="M6 8.5h9M6 12h9M6 15.5h6"/></svg></span><p><b>Artigos e estudos</b> acadêmicos sobre o tema</p></div><div class="irow"><span class="ibox"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1A5D70" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:#1A5D70"><rect x="2.5" y="5.5" width="14" height="13" rx="2"/><path d="M16.5 11l5-3v8l-5-3Z"/><path d="M6 9.5h3"/></svg></span><p><b>Vídeos do YouTube</b> de pregação, história e arqueologia</p></div><div class="irow"><span class="ibox"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1A5D70" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:#1A5D70"><path d="M3 20.5h18"/><path d="M5 20.5V8.5h3v12M11 20.5V11h3v9.5M17 20.5V6.5h3v14"/><path d="M4 8.5h5M10 11h5M16 6.5h5"/></svg></span><p><b>Links de achados arqueológicos</b> — a casa de Pedro, em Cafarnaum</p></div><div class="irow"><span class="ibox"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1A5D70" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:#1A5D70"><path d="M5 3.5h11l3.5 3.5v13.5H5Z"/><path d="M8.5 9h8M8.5 12.5h8M8.5 16h5"/></svg></span><p><b>Suas anotações</b> de estudo e de culto</p></div></div><div class="foot-note">Fonte ruim entra, teologia ruim sai. Escolha com cuidado o que sobe pro notebook.</div></div>
+    <div class="box"><div class="bhead"><span class="badge">5</span><h2>A fábrica de material de estudo</h2></div><div class="irows"><div class="irow"><span class="ibox"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1A5D70" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:#1A5D70"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5v4M8.5 21.5h7"/></svg></span><p><b>Podcast em áudio:</b> duas vozes conversando sobre o trecho</p></div><div class="irow"><span class="ibox"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1A5D70" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:#1A5D70"><rect x="2.5" y="5.5" width="14" height="13" rx="2"/><path d="M16.5 11l5-3v8l-5-3Z"/><path d="M6 9.5h3"/></svg></span><p><b>Vídeo explicativo:</b> animado, ótimo pra ensinar criança</p></div><div class="irow"><span class="ibox"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1A5D70" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:#1A5D70"><rect x="2.5" y="4" width="19" height="13" rx="1.5"/><path d="M12 17v4M8 21h8"/><path d="M6 8h7M6 11.5h5"/></svg></span><p><b>Slides automáticos:</b> cada camada da descoberta, do século I ao V</p></div><div class="irow"><span class="ibox"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1A5D70" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:#1A5D70"><rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M9.2 9a2.9 2.9 0 1 1 3.4 2.9v1.6"/><circle cx="12.4" cy="17.2" r="1" fill="currentColor" stroke="none"/></svg></span><p><b>Quiz:</b> testa o que ficou depois do estudo</p></div><div class="irow"><span class="ibox"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1A5D70" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:#1A5D70"><rect x="2.5" y="7" width="12" height="9" rx="1.5"/><rect x="6.5" y="4.5" width="12" height="9" rx="1.5"/><rect x="10" y="9.5" width="11.5" height="9.5" rx="1.5"/><path d="M13 14h6M13 16.5h4"/></svg></span><p><b>Flashcards:</b> fixa nome, data, lugar e termo original</p></div></div><div class="ribbon">★ 5 FORMATOS EM UM CLIQUE ★</div></div>
+    <div class="box"><div class="bhead"><span class="badge">6</span><h2>2 camadas que mudam a leitura</h2></div>
+<div class="versus">
+  <div class="vs-cell">
+    <div class="vs-top"><svg class="i" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#1A5D70" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:#1A5D70"><path d="M6 3.5h12a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6"/><path d="M6 3.5a2 2 0 0 0-2 2v1.5h4"/><path d="M6 20.5a2 2 0 0 0 2-2V7"/><path d="M11 9h6M11 12.5h6M11 16h4"/></svg><h3>Ir na raiz da palavra</h3></div>
+    <p>Peça o versículo em <b>hebraico, aramaico ou grego</b> e o sentido literal do termo. Traga a resposta e os links de volta pro notebook.</p>
+    <div class="quote">“pródigo” vem do latim <i>prodigus</i>: aquele que desperdiça recursos</div>
+  </div>
+  <div class="vs-mark"><span>+</span></div>
+  <div class="vs-cell">
+    <div class="vs-top"><svg class="i" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#1A5D70" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:#1A5D70"><path d="M3 20.5h18"/><path d="M5 20.5V8.5h3v12M11 20.5V11h3v9.5M17 20.5V6.5h3v14"/><path d="M4 8.5h5M10 11h5M16 6.5h5"/></svg><h3>Desenterrar o contexto</h3></div>
+    <p>Insira os achados arqueológicos e peça pra IA detalhar <b>cada camada histórica</b>: quem escreveu, pra quem e em que mundo aquilo foi dito.</p>
+    <div class="quote">as ruínas da casa de Pedro contam do século I ao século V</div>
+  </div>
+</div></div>
+  </div>
+
+  <div class="band">
+    <div class="sky"></div>
+    <div class="band-head">
+      <span class="badge">7</span>
+      <h2>O fluxo completo <em>do versículo solto ao estudo que você ensina</em></h2>
+    </div>
+    <div class="flow">
+    <div class="fstop">
+      <div class="dome"><span class="fnum">1</span><svg class="i" viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#FBF4E3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:#FBF4E3"><path d="M2.5 5.5C5.5 4 8.8 4.2 12 6c3.2-1.8 6.5-2 9.5-.5v13c-3-1.5-6.3-1.3-9.5.5-3.2-1.8-6.5-2-9.5-.5Z"/><path d="M12 6v13"/></svg></div>
+      <div class="fcard"><b>Escolha o trecho</b><span>um capítulo, uma parábola ou um personagem</span></div>
+    </div><div class="farrow">➜</div>
+    <div class="fstop">
+      <div class="dome"><span class="fnum">2</span><svg class="i" viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#FBF4E3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:#FBF4E3"><path d="M2.5 6.5a1.5 1.5 0 0 1 1.5-1.5h5l2 2.5h8a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H4a1.5 1.5 0 0 1-1.5-1.5Z"/><path d="M8 13h8"/></svg></div>
+      <div class="fcard"><b>Reúna as fontes</b><span>Bíblia em PDF, artigos, vídeos e suas notas</span></div>
+    </div><div class="farrow">➜</div>
+    <div class="fstop">
+      <div class="dome"><span class="fnum">3</span><svg class="i" viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#FBF4E3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:#FBF4E3"><circle cx="10.5" cy="10.5" r="6.8"/><path d="M15.5 15.5 21.5 21.5"/><path d="M10.5 7v7M7 10.5h7"/></svg></div>
+      <div class="fcard"><b>Pesquise fundo</b><span>relatório com fonte citada vira a sua base</span></div>
+    </div><div class="farrow">➜</div>
+    <div class="fstop">
+      <div class="dome"><span class="fnum">4</span><svg class="i" viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#FBF4E3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:#FBF4E3"><path d="M6 3.5h12a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6"/><path d="M6 3.5a2 2 0 0 0-2 2v1.5h4"/><path d="M6 20.5a2 2 0 0 0 2-2V7"/><path d="M11 9h6M11 12.5h6M11 16h4"/></svg></div>
+      <div class="fcard"><b>Vá na raiz</b><span>termo original no ChatGPT e de volta pro notebook</span></div>
+    </div><div class="farrow">➜</div>
+    <div class="fstop">
+      <div class="dome"><span class="fnum">5</span><svg class="i" viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#FBF4E3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:#FBF4E3"><path d="M3 10v4a1.5 1.5 0 0 0 1.5 1.5H7l7 4.5V4L7 8.5H4.5A1.5 1.5 0 0 0 3 10Z"/><path d="M17.5 9a4.5 4.5 0 0 1 0 6"/></svg></div>
+      <div class="fcard"><b>Ensine</b><span>podcast, quiz ou slides pra compartilhar</span></div>
+    </div></div>
+  </div>
+
+  <div class="alert">
+    <div class="alert-label"><svg class="i" viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="#BE3A2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#BE3A2B"><path d="M12 3.2 22 20H2Z"/><path d="M12 9.5v5"/><circle cx="12" cy="17.2" r="1" fill="currentColor" stroke="none"/></svg>
+      <div><h2>Provai todas as coisas</h2><span>1 TESSALONICENSES 5:21</span></div>
+    </div>
+    <div class="acells"><div class="acell"><svg class="i" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#BE3A2B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:#BE3A2B"><path d="M12 3.2 22 20H2Z"/><path d="M12 9.5v5"/><circle cx="12" cy="17.2" r="1" fill="currentColor" stroke="none"/></svg><div><b>A IA inventa citação</b><span>confira todo versículo e referência na sua Bíblia</span></div></div><div class="acell"><svg class="i" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#BE3A2B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:#BE3A2B"><path d="M3 4.5h18l-7 8v7l-4 2v-9Z"/></svg><div><b>Fonte fraca, estudo fraco</b><span>a qualidade do estudo é a qualidade da fonte</span></div></div><div class="acell"><svg class="i" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#BE3A2B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:#BE3A2B"><path d="M12 4v16M7 20.5h10"/><path d="M3.5 8h17"/><circle cx="12" cy="6" r="1.6"/><path d="M3.5 8 1 14a3.4 3.4 0 0 0 5 0Z"/><path d="M20.5 8 18 14a3.4 3.4 0 0 0 5 0Z"/></svg><div><b>Contexto não é revelação</b><span>história e arqueologia explicam, não substituem</span></div></div><div class="acell"><svg class="i" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#BE3A2B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:#BE3A2B"><path d="M12 2.5v5M10 4.5h4"/><path d="M4 20.5v-8l8-5 8 5v8Z"/><path d="M10 20.5v-5h4v5"/></svg><div><b>Nada troca a comunhão</b><span>igreja, pastor e oração continuam no lugar deles</span></div></div></div>
+  </div>
+
+  <div class="cta">
+    <span class="st">✦</span>
+    <h2>Salve e escolha um trecho pra estudar essa semana</h2>
+    <span class="st">✦</span>
+  </div>
+
+  <div class="footer">
+    <div class="who"><div class="avatar">JJ</div><b>João Jordão</b></div>
+    <div class="line"></div>
+    <!-- <div class="brand"><span class="ast">✳</span> Plas Academy</div> -->
+  </div>
+
+</div>
+<div style="display:flex;gap:12px;">
+  <button class="dl-btn" id="dl">Baixar PNG (alta)</button>
+  <button class="dl-btn" id="dl1">Baixar PNG (leve)</button>
+</div>
+</div>
+
+<script>
+(function(){
+  var p = document.getElementById('poster');
+  function grab(btn, scale, name){
+    btn.addEventListener('click', function(){
+      var b = this, old = b.textContent; b.textContent = 'Gerando...';
+      html2canvas(p, {scale:scale, backgroundColor:'#EFE3C8', useCORS:true, logging:false}).then(function(c){
+        var a = document.createElement('a');
+        a.download = name; a.href = c.toDataURL('image/png'); a.click();
+        b.textContent = old;
+      }).catch(function(){ b.textContent = 'Erro — tente a leve'; });
+    });
+  }
+  grab(document.getElementById('dl'), 2, 'infografico-biblia-ia@2x.png');
+  grab(document.getElementById('dl1'), 1, 'infografico-biblia-ia.png');
+})();
+</script>
+</body>
+</html>
